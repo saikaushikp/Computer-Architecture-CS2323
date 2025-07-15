@@ -1,0 +1,32 @@
+﻿Report LabExam
+
+In this examination, I have written an assembly language code which can multiply two matrices based on their values provided in row major format.
+
+The format for two matrices A and B to be given as inputs of .data section .dword is 
+.dword rowA, colA, rowB, colB, A00, A01, A02, ……., B00, B01, B02, ………
+The format for the resultant matrix C shall be :
+	rowC, colC, C00, C01, C02, C03, ………………..
+and the resultant answer (the Matrix C) can be found at the address 0x1000_4000 (register x4 in my implementation)
+
+The caller-callee standard RISV-V convection as been followed
+
+Implementation
+The code starts with the usual .data section with the input given, followed by the .text section.
+    • Address initialized
+    • dimensions of the matrices are stored
+    • in case of any error-ness input, the resultant matrix shall be 0x0
+    • dimensions of the resultant are stored in the required memory once it passed all the error checks
+    • memory start of matrix A, B, C have been stored in registers a2, a3, a4
+    • The 3 loops starts here:
+    • THE OUTER LOOP:
+    • with the iterator “I” as t0 register, the outer loop proceeds till it completes all the rows of A.
+    • THE INNER LOOP:
+    • with the iterator “j” as t1 register, the inner loop proceeds till it completes all the columns of B
+    • THE INNER-MOST LOOP:
+    • with the iterator “k” as t2 register, the inner-most loop proceeds till it completes all the rows of B
+    • inside the INNER-MOST LOOP, the register t4 stores the elememt A[i][k], t5 stores the element B[k][j].
+    • loops have been used to traverse through memory addresses to get A_ik, B_kj.
+    • And the multiplication has been done by the mul instruction, and the resultant is added to register t2 which stores current value of C[i][j].
+    • once it comes out of the INNER-MOST loop, the value of C_ij has been stored to the corresponding memory location and proceeds further.
+    • This process continues till it completes all the loop iterations of the OUTERt loop.
+    • 

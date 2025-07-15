@@ -1,0 +1,14 @@
+.data
+.byte 0xf1,0x80
+.byte 123,34,56
+.byte 34,56,77
+.text
+lui x4, 0xfffff
+lui x3, 0x10
+lui x9, 0x20
+addi x4, x0, 5
+addi x5, x0, 6
+addi x6, x0, 7
+sd x4, 0(x9)
+sd x5, 8(x9)
+sd x6,  16(x9)
