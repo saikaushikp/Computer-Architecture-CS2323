@@ -1,5 +1,7 @@
-# CS2323-Carch
-contains assignments done in the course under Prof. Rajesh Kedia.
+# CS2323-Computer Architecture
+
+Contains assignments done in the course under Prof. Rajesh Kedia.  
+
 ## HWs
 1. [HW1](HW1)
 2. [HW2](HW2)
