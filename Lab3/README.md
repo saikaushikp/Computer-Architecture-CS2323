@@ -16,7 +16,7 @@ For usage of this project , follow the steps below:
 
 1. git clone using   
 ```bash
-git clone https://github.com/saikaushhikp/CS2323-Carch.git
+git clone https://github.com/saikaushikp/CS2323-Carch.git
 ```
 2. navigate to project folder  
 ```bash
